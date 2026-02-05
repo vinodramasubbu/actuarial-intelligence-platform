@@ -1,0 +1,19 @@
+
+demo1.mp4
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Azurite local storage
+__blobstorage__/
+__azurite*.json
+
+# Local settings
+local.settings.json
