@@ -1,0 +1,286 @@
+### ActuaryIQ API Test Requests
+### Use with REST Client extension in VS Code
+
+@baseUrl = http://localhost:7071/api
+
+### Health Check
+GET {{baseUrl}}/health
+
+### List All Agents
+GET {{baseUrl}}/agents
+
+### ========================================
+### INDIVIDUAL AGENT ENDPOINTS
+### ========================================
+
+### Capital Solvency Agent
+POST {{baseUrl}}/agent/capital
+Content-Type: application/json
+
+{
+  "query": "Calculate the current capital adequacy ratio and compare it against Solvency II SCR requirements."
+}
+
+### Reinsurance Impact Agent
+POST {{baseUrl}}/agent/reinsurance
+Content-Type: application/json
+
+{
+  "query": "Analyze the effectiveness of our quota share and excess of loss treaties. What are the recovery rates?"
+}
+
+### Loss Reserving IBNR Agent   ************************************************
+POST {{baseUrl}}/agent/reserves
+Content-Type: application/json
+
+{
+  "query": "Estimate IBNR reserves using the chain ladder method. Which accident years show adverse development?"
+}
+
+### Claim Severity Agent
+POST {{baseUrl}}/agent/claims
+Content-Type: application/json
+
+{
+  "query": "Identify trends in claim severity over the past 5 accident years. What is driving severity inflation?"
+}
+
+### Economic Scenario Agent ******************************************
+POST {{baseUrl}}/agent/economic
+Content-Type: application/json
+
+{
+  "query": "Model the impact of 5% claims inflation over 3 years on reserve adequacy and capital position."
+}
+
+### Compliance Agent
+POST {{baseUrl}}/agent/compliance
+Content-Type: application/json
+
+{
+  "query": "Assess our compliance with Solvency II and NAIC RBC requirements under current conditions."
+}
+
+### ========================================
+### MULTI-AGENT ORCHESTRATED ANALYSIS
+### ========================================
+
+### 1. Capital Adequacy Analysis
+POST {{baseUrl}}/analyze
+Content-Type: application/json
+
+{
+  "query": "Calculate the current capital adequacy ratio and compare it against Solvency II SCR requirements. Identify any capital shortfalls."
+}
+
+### 2. Risk-Based Capital
+POST {{baseUrl}}/analyze
+Content-Type: application/json
+
+{
+  "query": "Compute the NAIC Risk-Based Capital (RBC) ratio. Break down by asset risk, underwriting risk, and credit risk components."
+}
+
+### 3. Economic Capital Under Stress
+POST {{baseUrl}}/analyze
+Content-Type: application/json
+
+{
+  "query": "What is the economic capital requirement under a 1-in-200 year stress scenario? How much buffer exists above regulatory minimums?"
+}
+
+### 4. Compound Stress Scenario
+POST {{baseUrl}}/analyze
+Content-Type: application/json
+
+{
+  "query": "Run a compound stress scenario: claims inflation 8% for 3 years, loss development deteriorates by +2σ, equity markets fall 25%, and reinsurance recoveries delayed 12 months. Estimate impact on reserves, capital adequacy, solvency ratio, and probability of ruin."
+}
+
+### ========================================
+### IBNR & RESERVE QUESTIONS
+### ========================================
+
+### 5. IBNR Chain Ladder
+POST {{baseUrl}}/analyze
+Content-Type: application/json
+
+{
+  "query": "Estimate IBNR reserves using the chain ladder method. Show development factors by accident year and identify years with adverse development."
+}
+
+### 6. Reserve Uncertainty
+POST {{baseUrl}}/analyze
+Content-Type: application/json
+
+{
+  "query": "Which accident years have the highest reserve uncertainty? Quantify the range of outcomes at 75th and 95th percentiles."
+}
+
+### 7. Bornhuetter-Ferguson Analysis
+POST {{baseUrl}}/analyze
+Content-Type: application/json
+
+{
+  "query": "Compare IBNR estimates between Chain Ladder and Bornhuetter-Ferguson methods. Explain any material differences and recommend which to book."
+}
+
+### 8. Reserve Adequacy
+POST {{baseUrl}}/analyze
+Content-Type: application/json
+
+{
+  "query": "Assess overall reserve adequacy. Are current booked reserves within an acceptable range? What is the probability of reserve deficiency?"
+}
+
+### 9. Incurred vs Paid Development **********************************************
+POST {{baseUrl}}/analyze
+Content-Type: application/json
+
+{
+  "query": "Compare paid loss development patterns versus incurred loss development. Identify any warning signs of case reserve inadequacy."
+}
+
+### ========================================
+### REINSURANCE QUESTIONS
+### ========================================
+
+### 10. Treaty Effectiveness
+POST {{baseUrl}}/analyze
+Content-Type: application/json
+
+{
+  "query": "Analyze the effectiveness of our quota share and excess of loss reinsurance treaties. Calculate cession ratios, recovery rates, and net cost of reinsurance."
+}
+
+### 11. Tail Risk Protection
+POST {{baseUrl}}/analyze
+Content-Type: application/json
+
+{
+  "query": "How well does our reinsurance program protect against tail risk? Analyze claims above $500K and assess net retention exposure."
+}
+
+### 12. Reinsurance Optimization
+POST {{baseUrl}}/analyze
+Content-Type: application/json
+
+{
+  "query": "Should we increase or decrease our excess of loss retention limit? Model the trade-off between premium savings and retained volatility."
+}
+
+### 13. Catastrophe Exposure
+POST {{baseUrl}}/analyze
+Content-Type: application/json
+
+{
+  "query": "Estimate our net exposure to a 1-in-100 year catastrophe event. How much would breach our reinsurance aggregate limits?"
+}
+
+### ========================================
+### CLAIMS SEVERITY QUESTIONS
+### ========================================
+
+### 14. Severity Trends
+POST {{baseUrl}}/analyze
+Content-Type: application/json
+
+{
+  "query": "Identify trends in claim severity over the past 5 accident years. Are bodily injury or property damage claims driving severity inflation?"
+}
+
+### 15. Top 10 Claims Analysis
+POST {{baseUrl}}/analyze
+Content-Type: application/json
+
+{
+  "query": "Analyze the top 10 highest severity claims. What are common characteristics? Which policy types and coverage lines are most exposed?"
+}
+
+### 16. Large Loss Frequency
+POST {{baseUrl}}/analyze
+Content-Type: application/json
+
+{
+  "query": "Has the frequency of large losses (>$250K) changed materially? Project the expected number of large losses for next year."
+}
+
+### 17. Claim Segmentation
+POST {{baseUrl}}/analyze
+Content-Type: application/json
+
+{
+  "query": "Segment claims by severity band (minor, moderate, severe, catastrophic). What percentage of total incurred losses comes from each band?"
+}
+
+### ========================================
+### ECONOMIC SCENARIO QUESTIONS
+### ========================================
+
+### 18. Inflation Impact
+POST {{baseUrl}}/analyze
+Content-Type: application/json
+
+{
+  "query": "Model the impact of sustained 5% claims inflation over 3 years on reserve adequacy and capital position. Quantify the reserve strengthening needed."
+}
+
+### 19. Interest Rate Sensitivity
+POST {{baseUrl}}/analyze
+Content-Type: application/json
+
+{
+  "query": "How sensitive are our discounted reserves to interest rate movements? What is the impact of a 100bps rate increase vs decrease?"
+}
+
+### 20. Recession Scenario
+POST {{baseUrl}}/analyze
+Content-Type: application/json
+
+{
+  "query": "Model a recession scenario: unemployment rises to 8%, claim frequency increases 15%, and investment returns fall to 2%. What is the combined impact on solvency?"
+}
+
+### 21. Medical Cost Trends
+POST {{baseUrl}}/analyze
+Content-Type: application/json
+
+{
+  "query": "Analyze the impact of medical cost inflation trends on bodily injury reserves. Project reserve development under high (7%) vs moderate (4%) medical inflation."
+}
+
+### ========================================
+### COMPREHENSIVE ANALYSIS QUESTIONS
+### ========================================
+
+### 22. Full Portfolio Review
+POST {{baseUrl}}/analyze
+Content-Type: application/json
+
+{
+  "query": "Provide a comprehensive actuarial review covering capital adequacy, reserve adequacy, reinsurance effectiveness, claim trends, and key risks. Prioritize recommendations."
+}
+
+### 23. Regulatory Compliance
+POST {{baseUrl}}/analyze
+Content-Type: application/json
+
+{
+  "query": "Assess our compliance with Solvency II and NAIC RBC requirements. Identify any areas where we may fall below regulatory thresholds under stress."
+}
+
+### 24. Year-End Reserving
+POST {{baseUrl}}/analyze
+Content-Type: application/json
+
+{
+  "query": "Prepare year-end reserving recommendations. Should we strengthen or release reserves? Quantify the impact on underwriting profit and capital."
+}
+
+### 25. Board Summary
+POST {{baseUrl}}/analyze
+Content-Type: application/json
+
+{
+  "query": "Prepare an executive summary for the Board covering: current financial health, top 3 risks, reserve adequacy, capital position, and strategic recommendations."
+}

@@ -1,0 +1,471 @@
+### Individual Agent API Test Requests
+### Use with REST Client extension in VS Code
+### Each agent can be queried directly for focused domain-specific analysis
+
+@baseUrl = http://localhost:7071/api
+
+### ========================================
+### DISCOVERY & HEALTH
+### ========================================
+
+### Health Check
+GET {{baseUrl}}/health
+
+###
+
+### List All Available Agents
+GET {{baseUrl}}/agents
+
+### ========================================
+### CAPITAL SOLVENCY AGENT
+### Specializes in: Capital adequacy, Solvency II, NAIC RBC, economic capital
+### ========================================
+
+### Capital 1: Basic Capital Adequacy
+POST {{baseUrl}}/agent/capital
+Content-Type: application/json
+
+{
+  "query": "Calculate the current capital adequacy ratio and compare it against Solvency II SCR requirements."
+}
+
+###
+
+### Capital 2: RBC Breakdown
+POST {{baseUrl}}/agent/capital
+Content-Type: application/json
+
+{
+  "query": "Compute the NAIC Risk-Based Capital (RBC) ratio. Break down by asset risk, underwriting risk, and credit risk components."
+}
+
+###
+
+### Capital 3: Economic Capital Stress
+POST {{baseUrl}}/agent/capital
+Content-Type: application/json
+
+{
+  "query": "What is the economic capital requirement under a 1-in-200 year stress scenario? How much buffer exists above regulatory minimums?"
+}
+
+###
+
+### Capital 4: Capital Shortfall Analysis
+POST {{baseUrl}}/agent/capital
+Content-Type: application/json
+
+{
+  "query": "Identify any capital shortfalls under current conditions. What management actions could restore capital adequacy?"
+}
+
+###
+
+### Capital 5: Surplus Distribution
+POST {{baseUrl}}/agent/capital
+Content-Type: application/json
+
+{
+  "query": "How much surplus capital exists above regulatory requirements? Could we consider a dividend distribution?"
+}
+
+### ========================================
+### REINSURANCE IMPACT AGENT
+### Specializes in: Treaty analysis, cession ratios, tail risk, retention optimization
+### ========================================
+
+### Reinsurance 1: Treaty Effectiveness
+POST {{baseUrl}}/agent/reinsurance
+Content-Type: application/json
+
+{
+  "query": "Analyze the effectiveness of our quota share and excess of loss reinsurance treaties. Calculate cession ratios and recovery rates."
+}
+
+###
+
+### Reinsurance 2: Tail Risk Protection
+POST {{baseUrl}}/agent/reinsurance
+Content-Type: application/json
+
+{
+  "query": "How well does our reinsurance program protect against tail risk? Analyze claims above $500K and assess net retention exposure."
+}
+
+###
+
+### Reinsurance 3: Retention Optimization
+POST {{baseUrl}}/agent/reinsurance
+Content-Type: application/json
+
+{
+  "query": "Should we increase or decrease our excess of loss retention limit? Model the trade-off between premium savings and retained volatility. "
+}
+
+###
+
+### Reinsurance 4: Catastrophe Exposure
+POST {{baseUrl}}/agent/reinsurance
+Content-Type: application/json
+
+{
+  "query": "Estimate our net exposure to a 1-in-100 year catastrophe event. Would it breach our reinsurance aggregate limits?"
+}
+
+###
+
+### Reinsurance 5: Net Cost Analysis
+POST {{baseUrl}}/agent/reinsurance
+Content-Type: application/json
+
+{
+  "query": "What is the net cost of our reinsurance program? Calculate the difference between ceded premium and expected recoveries."
+}
+
+###
+
+### Reinsurance 6: XOL Attachment Point
+POST {{baseUrl}}/agent/reinsurance
+Content-Type: application/json
+
+{
+  "query": "Is our $500K excess of loss attachment point optimal? How many claims penetrate this layer annually?"
+}
+
+### ========================================
+### LOSS RESERVING IBNR AGENT
+### Specializes in: IBNR estimation, Chain Ladder, Bornhuetter-Ferguson, reserve adequacy
+### ========================================
+
+### Reserves 1: Chain Ladder IBNR
+POST {{baseUrl}}/agent/reserves
+Content-Type: application/json
+
+{
+  "query": "Estimate IBNR reserves using the chain ladder method. Show development factors by accident year and identify years with adverse development."
+}
+
+###
+
+### Reserves 2: Reserve Uncertainty
+POST {{baseUrl}}/agent/reserves
+Content-Type: application/json
+
+{
+  "query": "Which accident years have the highest reserve uncertainty? Quantify the range of outcomes at 75th and 95th percentiles."
+}
+
+###
+
+### Reserves 3: Chain Ladder vs Bornhuetter-Ferguson
+POST {{baseUrl}}/agent/reserves
+Content-Type: application/json
+
+{
+  "query": "Compare IBNR estimates between Chain Ladder and Bornhuetter-Ferguson methods. Explain any material differences and recommend which to book."
+}
+
+###
+
+### Reserves 4: Reserve Adequacy
+POST {{baseUrl}}/agent/reserves
+Content-Type: application/json
+
+{
+  "query": "Assess overall reserve adequacy. Are current booked reserves within an acceptable range? What is the probability of reserve deficiency?"
+}
+
+###
+
+### Reserves 5: Paid vs Incurred Development
+POST {{baseUrl}}/agent/reserves
+Content-Type: application/json
+
+{
+  "query": "Compare paid loss development patterns versus incurred loss development. Identify any warning signs of case reserve inadequacy."
+}
+
+###
+
+### Reserves 6: Development Factors
+POST {{baseUrl}}/agent/reserves
+Content-Type: application/json
+
+{
+  "query": "Calculate age-to-age development factors for each development period. Are there any unusual patterns?"
+}
+
+###
+
+### Reserves 7: Ultimate Loss Projection
+POST {{baseUrl}}/agent/reserves
+Content-Type: application/json
+
+{
+  "query": "Project ultimate losses for each accident year. Which years are likely to develop adversely?"
+}
+
+### ========================================
+### CLAIM SEVERITY BEHAVIOR AGENT
+### Specializes in: Severity trends, large loss analysis, segmentation, frequency patterns
+### ========================================
+
+### Claims 1: Severity Trends
+POST {{baseUrl}}/agent/claims
+Content-Type: application/json
+
+{
+  "query": "Identify trends in claim severity over the past 5 accident years. Are bodily injury or property damage claims driving severity inflation?"
+}
+
+###
+
+### Claims 2: Top 10 Claims Analysis
+POST {{baseUrl}}/agent/claims
+Content-Type: application/json
+
+{
+  "query": "Analyze the top 10 highest severity claims. What are common characteristics? Which policy types and coverage lines are most exposed?"
+}
+
+###
+
+### Claims 3: Large Loss Frequency
+POST {{baseUrl}}/agent/claims
+Content-Type: application/json
+
+{
+  "query": "Has the frequency of large losses (>$250K) changed materially? Project the expected number of large losses for next year."
+}
+
+###
+
+### Claims 4: Severity Segmentation
+POST {{baseUrl}}/agent/claims
+Content-Type: application/json
+
+{
+  "query": "Segment claims by severity band (minor, moderate, severe, catastrophic). What percentage of total incurred losses comes from each band?"
+}
+
+###
+
+### Claims 5: Line of Business Comparison
+POST {{baseUrl}}/agent/claims
+Content-Type: application/json
+
+{
+  "query": "Compare average claim severity across Auto BI, Auto PD, General Liability, and Property lines. Which line has the highest severity growth?"
+}
+
+###
+
+### Claims 6: Open vs Closed Analysis
+POST {{baseUrl}}/agent/claims
+Content-Type: application/json
+
+{
+  "query": "Analyze open claims by age and severity. Are there any long-tail claims that may develop significantly?"
+}
+
+###
+
+### Claims 7: Claim Frequency Trends
+POST {{baseUrl}}/agent/claims
+Content-Type: application/json
+
+{
+  "query": "Analyze claim frequency trends by accident year and line of business. Is frequency increasing or decreasing?"
+}
+
+### ========================================
+### ECONOMIC SCENARIO STRESS AGENT
+### Specializes in: Economic stress testing, inflation, interest rates, recession modeling
+### ========================================
+
+### Economic 1: Inflation Impact
+POST {{baseUrl}}/agent/economic
+Content-Type: application/json
+
+{
+  "query": "Model the impact of sustained 5% claims inflation over 3 years on reserve adequacy and capital position. Quantify the reserve strengthening needed."
+}
+
+###
+
+### Economic 2: Interest Rate Sensitivity
+POST {{baseUrl}}/agent/economic
+Content-Type: application/json
+
+{
+  "query": "How sensitive are our discounted reserves to interest rate movements? What is the impact of a 100bps rate increase vs decrease?"
+}
+
+###
+
+### Economic 3: Recession Scenario
+POST {{baseUrl}}/agent/economic
+Content-Type: application/json
+
+{
+  "query": "Model a recession scenario: unemployment rises to 8%, claim frequency increases 15%, and investment returns fall to 2%. What is the combined impact on solvency?"
+}
+
+###
+
+### Economic 4: Medical Cost Trends
+POST {{baseUrl}}/agent/economic
+Content-Type: application/json
+
+{
+  "query": "Analyze the impact of medical cost inflation trends on bodily injury reserves. Project reserve development under high (7%) vs moderate (4%) medical inflation."
+}
+
+###
+
+### Economic 5: Stagflation Scenario
+POST {{baseUrl}}/agent/economic
+Content-Type: application/json
+
+{
+  "query": "Model a stagflation scenario: high inflation (6%) combined with low economic growth and rising claims. What is the impact on reserves and capital?"
+}
+
+###
+
+### Economic 6: Historical Trend Analysis
+POST {{baseUrl}}/agent/economic
+Content-Type: application/json
+
+{
+  "query": "Analyze historical economic trends from 2015-2024. How have inflation, interest rates, and medical costs impacted our loss experience?"
+}
+
+###
+
+### Economic 7: Catastrophe Factor Analysis
+POST {{baseUrl}}/agent/economic
+Content-Type: application/json
+
+{
+  "query": "Analyze historical catastrophe factors and their correlation with claims. What catastrophe loading should we apply to reserves?"
+}
+
+### ========================================
+### COMPLIANCE EXPLAINABILITY AGENT
+### Specializes in: Regulatory compliance, report synthesis, audit trail, documentation
+### ========================================
+
+### Compliance 1: Solvency II Assessment
+POST {{baseUrl}}/agent/compliance
+Content-Type: application/json
+
+{
+  "query": "Assess our compliance with Solvency II requirements. Are we meeting all pillar requirements? Identify any areas of concern."
+}
+
+###
+
+### Compliance 2: NAIC RBC Compliance
+POST {{baseUrl}}/agent/compliance
+Content-Type: application/json
+
+{
+  "query": "Evaluate our NAIC Risk-Based Capital compliance. Are we above the authorized control level? What actions would regulators require at each action level?"
+}
+
+###
+
+### Compliance 3: Regulatory Stress Test
+POST {{baseUrl}}/agent/compliance
+Content-Type: application/json
+
+{
+  "query": "Identify any areas where we may fall below regulatory thresholds under stress scenarios. What management actions are available?"
+}
+
+###
+
+### Compliance 4: ORSA Requirements
+POST {{baseUrl}}/agent/compliance
+Content-Type: application/json
+
+{
+  "query": "What are our Own Risk and Solvency Assessment (ORSA) requirements? Are we prepared for the annual ORSA filing?"
+}
+
+###
+
+### Compliance 5: Audit Documentation
+POST {{baseUrl}}/agent/compliance
+Content-Type: application/json
+
+{
+  "query": "Document the key assumptions and methodologies used in our reserve estimates. Provide an audit trail for regulators."
+}
+
+###
+
+### Compliance 6: Board Reporting
+POST {{baseUrl}}/agent/compliance
+Content-Type: application/json
+
+{
+  "query": "Prepare a regulatory compliance summary for the Board. Highlight our current status and any required actions."
+}
+
+###
+
+### Compliance 7: Year-End Filing Preparation
+POST {{baseUrl}}/agent/compliance
+Content-Type: application/json
+
+{
+  "query": "What regulatory filings are required at year-end? Summarize the key data and disclosures needed."
+}
+
+### ========================================
+### COMPARATIVE ANALYSIS (SINGLE AGENT)
+### Same question to different agents for comparison
+### ========================================
+
+### Compare: Inflation Impact - Economic Agent
+POST {{baseUrl}}/agent/economic
+Content-Type: application/json
+
+{
+  "query": "What is the impact of 8% claims inflation on our financial position?"
+}
+
+###
+
+### Compare: Inflation Impact - Capital Agent
+POST {{baseUrl}}/agent/capital
+Content-Type: application/json
+
+{
+  "query": "What is the impact of 8% claims inflation on our financial position?"
+}
+
+###
+
+### Compare: Inflation Impact - Reserves Agent
+POST {{baseUrl}}/agent/reserves
+Content-Type: application/json
+
+{
+  "query": "What is the impact of 8% claims inflation on our financial position?"
+}
+
+### ========================================
+### MULTI-AGENT (Full Orchestration)
+### For complex questions requiring all agents
+### ========================================
+
+### Full Multi-Agent Analysis
+POST {{baseUrl}}/analyze
+Content-Type: application/json
+
+{
+  "query": "Provide a comprehensive actuarial review covering capital adequacy, reserve adequacy, reinsurance effectiveness, claim trends, and key risks. Prioritize recommendations."
+}
