@@ -1,0 +1,18 @@
+{
+  "appContainerApps": "ca-",
+  "appContainerEnvironments": "cae-",
+  "appManagedEnvironments": "cae-",
+  "cognitiveServicesAccounts": "cog-",
+  "containerRegistryRegistries": "cr",
+  "insightsComponents": "appi-",
+  "keyVaultVaults": "kv-",
+  "managedIdentityUserAssignedIdentities": "id-",
+  "networkPrivateEndpoints": "pe-",
+  "operationalInsightsWorkspaces": "log-",
+  "searchSearchServices": "srch-",
+  "storageStorageAccounts": "st",
+  "webServerFarms": "plan-",
+  "webSitesAppService": "app-",
+  "webSitesFunctions": "func-",
+  "webStaticSites": "swa-"
+}

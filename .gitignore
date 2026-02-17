@@ -1,19 +1,41 @@
-
-demo1.mp4
-
-# Virtual environment
+# Virtual environments
 .venv/
 venv/
 env/
+api/.venv/
 
-# Python cache
+# Python
 __pycache__/
 *.pyc
 *.pyo
+*.egg-info/
+
+# Node
+web/node_modules/
+web/dist/
+web/.env.production.local
+web/.env*.local
+
+# Azure Functions
+api/local.settings.json
 
 # Azurite local storage
 __blobstorage__/
-__azurite*.json
+__queuestorage__/
+__azurite_db_*.json
 
-# Local settings
-local.settings.json
+# Azure Developer CLI
+.azure/
+
+# IDE
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Media
+*.mp4
+*.mov

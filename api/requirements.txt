@@ -1,0 +1,9 @@
+
+# Azure Functions
+azure-functions
+
+# Azure Authentication
+azure-identity
+
+# Azure AI Projects SDK with Responses API support (includes azure-ai-agents)
+azure-ai-projects>=2.0.0b1

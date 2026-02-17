@@ -1,0 +1,185 @@
+### ActuaryIQ API Test Requests
+### Use with REST Client extension in VS Code
+
+@baseUrl = http://localhost:7071/api
+
+### ========================================
+### HEALTH CHECK
+### ========================================
+
+### Health Check
+GET {{baseUrl}}/health
+
+### ========================================
+### ACTUARIAL RISK & CAPITAL AGENT
+### ========================================
+
+### 1. Overall Risk Profile
+POST {{baseUrl}}/agent/actuarial-iq
+Content-Type: application/json
+
+{
+  "query": "Assess our overall risk profile and capital adequacy. Identify key risks and recommend capital optimization strategies."
+}
+
+### 2. Capital Adequacy (Solvency II)
+POST {{baseUrl}}/agent/actuarial-iq
+Content-Type: application/json
+
+{
+  "query": "Calculate the current capital adequacy ratio and compare it against Solvency II SCR requirements. Identify any capital shortfalls."
+}
+
+### 3. NAIC Risk-Based Capital
+POST {{baseUrl}}/agent/actuarial-iq
+Content-Type: application/json
+
+{
+  "query": "Compute the NAIC Risk-Based Capital (RBC) ratio. Break down by asset risk, underwriting risk, and credit risk components."
+}
+
+### 4. IBNR Reserves (Chain Ladder)
+POST {{baseUrl}}/agent/actuarial-iq
+Content-Type: application/json
+
+{
+  "query": "Estimate IBNR reserves using the chain ladder method. Show development factors by accident year and identify years with adverse development."
+}
+
+### 5. Chain Ladder vs Bornhuetter-Ferguson
+POST {{baseUrl}}/agent/actuarial-iq
+Content-Type: application/json
+
+{
+  "query": "Compare IBNR estimates between Chain Ladder and Bornhuetter-Ferguson methods. Explain any material differences and recommend which to book."
+}
+
+### 6. Reserve Adequacy
+POST {{baseUrl}}/agent/actuarial-iq
+Content-Type: application/json
+
+{
+  "query": "Assess overall reserve adequacy. Are current booked reserves within an acceptable range? What is the probability of reserve deficiency?"
+}
+
+### 7. Reinsurance Effectiveness
+POST {{baseUrl}}/agent/actuarial-iq
+Content-Type: application/json
+
+{
+  "query": "Analyze the effectiveness of our quota share and excess of loss reinsurance treaties. Calculate cession ratios, recovery rates, and net cost of reinsurance."
+}
+
+### 8. Tail Risk & Catastrophe Exposure
+POST {{baseUrl}}/agent/actuarial-iq
+Content-Type: application/json
+
+{
+  "query": "Estimate our net exposure to a 1-in-100 year catastrophe event. How well does our reinsurance program protect against tail risk?"
+}
+
+### 9. Claim Severity Trends
+POST {{baseUrl}}/agent/actuarial-iq
+Content-Type: application/json
+
+{
+  "query": "Identify trends in claim severity over the past 5 accident years. Are bodily injury or property damage claims driving severity inflation?"
+}
+
+### 10. Large Loss Analysis
+POST {{baseUrl}}/agent/actuarial-iq
+Content-Type: application/json
+
+{
+  "query": "Analyze the top 10 highest severity claims. What are common characteristics? Has the frequency of large losses (>$250K) changed materially?"
+}
+
+### 11. Inflation Impact on Reserves
+POST {{baseUrl}}/agent/actuarial-iq
+Content-Type: application/json
+
+{
+  "query": "Model the impact of sustained 5% claims inflation over 3 years on reserve adequacy and capital position. Quantify the reserve strengthening needed."
+}
+
+### 12. Interest Rate Sensitivity
+POST {{baseUrl}}/agent/actuarial-iq
+Content-Type: application/json
+
+{
+  "query": "How sensitive are our discounted reserves to interest rate movements? What is the impact of a 100bps rate increase vs decrease?"
+}
+
+### 13. Recession Scenario
+POST {{baseUrl}}/agent/actuarial-iq
+Content-Type: application/json
+
+{
+  "query": "Model a recession scenario: unemployment rises to 8%, claim frequency increases 15%, and investment returns fall to 2%. What is the combined impact on solvency?"
+}
+
+### 14. Compound Stress Scenario
+POST {{baseUrl}}/agent/actuarial-iq
+Content-Type: application/json
+
+{
+  "query": "Run a compound stress scenario: claims inflation 8% for 3 years, loss development deteriorates by +2σ, equity markets fall 25%, and reinsurance recoveries delayed 12 months. Estimate impact on reserves, capital adequacy, solvency ratio, and probability of ruin."
+}
+
+### 15. Loss Ratio Projections
+POST {{baseUrl}}/agent/actuarial-iq
+Content-Type: application/json
+
+{
+  "query": "Calculate loss ratios by line of business over time. Fit a regression model and show the median, 75th percentile, and 95th percentile loss ratio projections for next year. Show me the plotted graph."
+}
+
+### 16. Capital Allocation Strategy
+POST {{baseUrl}}/agent/actuarial-iq
+Content-Type: application/json
+
+{
+  "query": "How should we allocate capital across different lines of business to optimize risk-adjusted returns?"
+}
+
+### 17. Risk Appetite Framework
+POST {{baseUrl}}/agent/actuarial-iq
+Content-Type: application/json
+
+{
+  "query": "Are we operating within our stated risk appetite limits? Identify any areas exceeding tolerance."
+}
+
+### 18. Enterprise Risk Management
+POST {{baseUrl}}/agent/actuarial-iq
+Content-Type: application/json
+
+{
+  "query": "Provide an integrated view of all material risks facing the organization and their capital implications."
+}
+
+### 19. Year-End Reserving
+POST {{baseUrl}}/agent/actuarial-iq
+Content-Type: application/json
+
+{
+  "query": "Prepare year-end reserving recommendations. Should we strengthen or release reserves? Quantify the impact on underwriting profit and capital."
+}
+
+### 20. Board Executive Summary
+POST {{baseUrl}}/agent/actuarial-iq
+Content-Type: application/json
+
+{
+  "query": "Prepare an executive summary for the Board covering: current financial health, top 3 risks, reserve adequacy, capital position, and strategic recommendations."
+}
+
+
+### 20. Board Executive Summary
+POST {{baseUrl}}/agent/actuarial-iq
+Content-Type: application/json
+
+{
+  "query": 
+"From the claims triangle, calculate development factors between consecutive development months for each accident year. Fit a regression on these development factors over accident years. Are development factors trending upward (adverse) or downward (favorable)? Project expected development factors for the most recent accident years."
+}
